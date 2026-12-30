@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سراج — قرآن وحديث وأذكار ومواقيت، بدون إنترنت</title>
+<meta name="description" content="سراج: تطبيق إسلامي مجاني بلا إعلانات ولا تتبّع. القرآن بالرسم العثماني مع التفسير وتلاوة كاملة بصوت الشيخ إبراهيم الأخضر وتظليل الكلمة اللي بتتقال، ثمانية كتب حديث، حصن المسلم، الأذكار والمواقيت والأذان، السيرة وقصص الأنبياء والصحابة، واختبارات بمراجعها.">
+<meta property="og:title" content="سراج — قرآن وحديث وأذكار ومواقيت، بدون إنترنت">
+<meta property="og:description" content="مكتبة إسلامية كاملة تعمل بدون إنترنت، بلا إعلانات ولا تتبّع، وكل نص بمصدره. نسختان: كاملة أوفلاين وأونلاين أقل من ١٢ ميجا.">
+<meta property="og:image" content="shots/home.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.png">
+<style>
+:root{ --gold:#d9b45b; --gold2:#f0d493; --bg:#0a0a0a; --card:#141414; --line:#262626; --txt:#e9e6df; --sub:#9d9a93; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.9}
+a{color:var(--gold2);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold2)}
+.logo .dot{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold));box-shadow:0 0 18px rgba(217,180,91,.45)}
+nav{margin-inline-start:auto;display:flex;gap:16px;font-size:14.5px}
+nav a{color:var(--sub)}
+nav a:hover{color:var(--gold2)}
+.btn{display:inline-block;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405;font-weight:800;padding:11px 22px;border-radius:12px;border:0;cursor:pointer;font-size:15px;text-align:center}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn.ghost:hover{border-color:#4a3d18;color:var(--gold2)}
+.hero{padding:56px 0 40px;background:radial-gradient(900px 380px at 70% -10%,rgba(217,180,91,.16),transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+h1{font-size:38px;line-height:1.45;margin:0 0 12px}
+h1 span{color:var(--gold2)}
+.lead{color:var(--sub);font-size:16.5px;margin:0 0 22px}
+.meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--sub);font-size:13px;margin-top:14px}
+.meta b{color:var(--gold2)}
+.phone{border:8px solid #1d1d1d;border-radius:30px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6);max-width:300px;margin-inline:auto}
+.phone img{width:100%;display:block}
+section{padding:52px 0;border-top:1px solid var(--line)}
+h2{font-size:26px;margin:0 0 6px;color:var(--gold2)}
+.sub{color:var(--sub);margin:0 0 26px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:16.5px;color:var(--gold2)}
+.card p{margin:0;color:var(--sub);font-size:14px}
+.card p+p{margin-top:8px}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;border-color:#3d3316;background:linear-gradient(180deg,#171307,#141414)}
+.card.wide img{width:auto;height:250px;max-width:100%;border-radius:12px;border:1px solid var(--line);display:block;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.card.wide h3{font-size:19px}
+.card.wide p{font-size:14.5px}
+.dl{display:flex;flex-direction:column;gap:8px;padding:20px}
+.dl h3{font-size:18px;margin-bottom:2px}
+.dl .size{color:var(--gold2);font-weight:700;font-size:13.5px}
+.dl .btn{margin-top:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.shots{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+.shot{flex:0 0 auto;scroll-snap-align:start;width:230px}
+.shot img{width:100%;border-radius:18px;border:1px solid var(--line);display:block}
+.shot figcaption{color:var(--sub);font-size:13px;text-align:center;margin-top:8px}
+video{width:100%;max-height:520px;aspect-ratio:16/9;object-fit:cover;border-radius:16px;border:1px solid var(--line);background:#000}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:14px 58px 14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+ol.steps li:before{content:counter(s);position:absolute;inset-inline-start:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1a1405;font-weight:800;display:grid;place-items:center}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:right;vertical-align:top}
+th{color:var(--gold2);font-weight:700}
+td.v{white-space:nowrap;color:var(--gold2);font-weight:700}
+td.d{white-space:nowrap;color:var(--sub);font-size:13px}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+label{display:block;font-size:13.5px;color:var(--sub);margin:10px 0 6px}
+input,select,textarea{width:100%;background:#0d0d0d;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;font-family:inherit;font-size:14.5px}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--sub);font-size:13.5px}
+.badge{display:inline-block;background:#1c1708;border:1px solid #4a3d18;color:var(--gold2);border-radius:999px;padding:4px 12px;font-size:12.5px;margin-inline-end:8px}
+.note{background:#171307;border:1px solid #4a3d18;border-radius:14px;padding:12px 16px;color:var(--txt);font-size:14px;margin-top:16px}
+.note b{color:var(--gold2)}
+@media(max-width:820px){ .hero .wrap{grid-template-columns:1fr} h1{font-size:29px} nav{display:none} .grid2{grid-template-columns:1fr} }
+@media(max-width:600px){ .card.wide{grid-template-columns:1fr} .card.wide img{max-width:220px;margin-inline:auto} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span> سراج</div>
+    <nav>
+      <a href="#download">التحميل</a>
+      <a href="#features">المميزات</a>
+      <a href="#shots">الصور</a>
+      <a href="#install">التثبيت</a>
+      <a href="#updates">التحديثات</a>
+      <a href="#sources">المصادر</a>
+      <a href="#report">الإبلاغ</a>
+    </nav>
+    <a class="btn" href="#download">تحميل</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge">مجاني · بلا إعلانات · بلا تتبّع</span>
+      <span class="badge">يعمل بدون إنترنت بعد التنزيل</span>
+      <h1>مكتبتك الإسلامية كاملة<br><span>في نسختين: كاملة وأونلاين</span></h1>
+      <p class="lead">القرآن بالرسم العثماني مع التفسير وتلاوة كاملة بصوت الشيخ إبراهيم الأخضر، ثمانية كتب حديث كاملة، حصن المسلم، الأذكار والمواقيت والأذان والقبلة، السيرة وقصص الأنبياء والصحابة، واختبارات بمراجعها — وكل نص مكتوب تحته مصدره.</p>
+      <div class="row">
+        <a class="btn" href="#download">حمّل التطبيق</a>
+        <a class="btn ghost" href="#features">اعرف المميزات</a>
+      </div>
+      <div class="meta">
+        <span>الكاملة <b>3.30.6</b> · ٣٤ ميجابايت</span>
+        <span>الأونلاين <b>3.31</b> · حوالي ١٠ ميجابايت</span>
+        <span>أندرويد <b>6.0 وأحدث</b></span>
+        <span>بدون صلاحيات غير ضرورية</span>
+      </div>
+    </div>
+    <div class="phone"><img src="shots/home.png" alt="الشاشة الرئيسية لتطبيق سراج"></div>
+  </div>
+</div>
+
+<section id="download">
+  <div class="wrap">
+    <h2>التحميل</h2>
+    <p class="sub">نسختان بنفس المميزات كلها — الفرق في صوت التلاوة بس. اختار اللي يناسب مساحة موبايلك.</p>
+    <div class="grid2">
+      <div class="card dl">
+        <h3>النسخة الكاملة (أوفلاين)</h3>
+        <p>صوت جزء عمّ والفاتحة مضمّن جوه التطبيق من أول لحظة، وباقي السور بتنزّلها من جوه التطبيق مرة واحدة — صوت القرآن كله ٧٢٥ ميجا. بعد كده كل حاجة شغالة بدون إنترنت خالص.</p>
+        <span class="size">٣٤ ميجابايت · الإصدار 3.30.6</span>
+        <a class="btn" href="https://github.com/sherefka24/siraj-site/releases/latest/download/siraj.apk">تحميل النسخة الكاملة</a>
+      </div>
+      <div class="card dl">
+        <h3>النسخة الأونلاين (حوالي ١٠ ميجا)</h3>
+        <p>نفس المميزات كلها، بس التلاوة بتشتغل من النت وأنت سامع من غير ما تنزّل كل الصوت على جهازك: السورة بتتنزّل مرة واحدة بشريط تقدم، وبعدها بتشتغل من جهازك. وتوقيتات التظليل جوه التطبيق، فالتظليل شغال أوفلاين من أول لحظة.</p>
+        <span class="size">٩.٨ ميجابايت · الإصدار 3.31 أونلاين</span>
+        <a class="btn ghost" href="siraj-online.apk" download>تحميل النسخة الأونلاين</a>
+      </div>
+    </div>
+    <div class="note">لو مساحة الموبايل ضيقة اختار <b>الأونلاين</b>. ولو بتسمع القرآن كتير وفي أماكن النت فيها ضعيف اختار <b>الكاملة</b> — الصوت بينزل مرة واحدة ويفضل على الجهاز.</div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>المميزات</h2>
+    <p class="sub">كل حاجة شغالة بدون إنترنت، ومفيش إعلانات ولا حساب ولا تتبّع.</p>
+    <div class="grid">
+      <div class="card wide">
+        <img src="shots/reader.png" alt="شاشة قراءة القرآن وفيها تظليل الكلمة وزر احفظ">
+        <div>
+          <h3>تلاوة القرآن كامل بصوت الشيخ إبراهيم الأخضر</h3>
+          <p>١١٤ سورة كاملة بصوت الشيخ إبراهيم الأخضر. تقدر تنزّل السور اللي تحبها وتسمعها بعدين بدون إنترنت، أو تسمعها أونلاين من غير ما تشغل مساحة.</p>
+          <p>والكلمة اللي بتتقال بتتظلّل لحظة بلحظة مع الصوت، فعينك بتمشي مع القارئ كلمة بكلمة — وده اللي بيساعدك تظبط التشكيل لو بتغلط فيه.</p>
+        </div>
+      </div>
+      <div class="card"><h3>احفظ موضعك وكمّل من حيث وقفت</h3><p>زر «احفظ» جوه شاشة القراءة بيحفظ السورة والآية والموضع في التلاوة. وفي قائمة السور هتلاقي «كمّل من حيث وقفت» بيرجّعك لنفس المكان، و«كل المواضع» لو حفظت أكتر من موضع.</p></div>
+      <div class="card"><h3>تخصيص أوقات تذكير الأذكار</h3><p>أنت اللي بتحدد أوقات تذكير أذكار الصباح والمساء والنوم بدل المواعيد الثابتة.</p></div>
+      <div class="card"><h3>القرآن والتفسير</h3><p>١١٤ سورة و٦٢٣٦ آية بالرسم العثماني، مع التفسير المختصر وبحث في الآيات.</p></div>
+      <div class="card"><h3>ثمانية كتب حديث</h3><p>البخاري ومسلم والسنن والموطأ — ٣٩٬٥٦٩ حديثًا، كل حديث بكتابه ورقمه وبابه.</p></div>
+      <div class="card"><h3>أحاديث مصنفة</h3><p>١٢ موضوعًا: الصدق، العلم، الصدقة، بر الوالدين، صلة الرحم، الصبر وغيرها.</p></div>
+      <div class="card"><h3>حصن المسلم</h3><p>١٣٤ بابًا و٢٩٨ ذكرًا، لكل باب مصدره وزر إبلاغ عن أي خطأ.</p></div>
+      <div class="card"><h3>المواقيت والأذان والقبلة</h3><p>مواقيت الصلاة حسب موقعك، أذان في الميعاد، وقبلة بزاوية دقيقة.</p></div>
+      <div class="card"><h3>أذكار وتذكيرات</h3><p>أذكار الصباح والمساء والنوم، مع تذكير تلقائي وصلاة على النبي ﷺ.</p></div>
+      <div class="card"><h3>السيرة والقصص</h3><p>السيرة النبوية، قصص الأنبياء والصحابة، أمهات المؤمنين، وقصص الصحابيات — بمصادرها.</p></div>
+      <div class="card"><h3>اختبارات ومراجعة</h3><p>٢٦٠ سؤالًا في القرآن والحديث والسيرة والفقه، كل سؤال بإجابته ومرجعه.</p></div>
+      <div class="card"><h3>عباداتك اليومية</h3><p>السبحة وعدّادات الأذكار، «ابني جنتك» لمجموع أذكارك، و«حاسب نفسك» لمحاسبة يومية.</p></div>
+      <div class="card"><h3>عدّاد الركعات</h3><p>يعدّ السجود باللمس، وكل سجدتين ركعة، مع اهتزاز عند كل سجدة.</p></div>
+      <div class="card"><h3>مفضلة وبحث ونسخ احتياطي</h3><p>بحث شامل في كل المحتوى، مفضلة، ونسخة احتياطية تستعيد كل بياناتك.</p></div>
+      <div class="card"><h3>مصادر وتواريخ تحديث</h3><p>صفحة مصادر لكل قسم، وتاريخ آخر تحديث لكل محتوى، وزر إبلاغ عن أي خطأ.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="shots">
+  <div class="wrap">
+    <h2>صور من التطبيق</h2>
+    <p class="sub">اسحب لليسار تشوف الباقي.</p>
+    <div class="shots">
+      <figure class="shot"><img src="shots/home.png" alt="الرئيسية"><figcaption>الرئيسية والمواقيت</figcaption></figure>
+      <figure class="shot"><img src="shots/reader.png" alt="القراءة والتلاوة"><figcaption>القراءة والتلاوة</figcaption></figure>
+      <figure class="shot"><img src="shots/quran.png" alt="القرآن"><figcaption>القرآن الكريم</figcaption></figure>
+      <figure class="shot"><img src="shots/library.png" alt="المكتبة"><figcaption>المكتبة: ٨ كتب حديث</figcaption></figure>
+      <figure class="shot"><img src="shots/topics.png" alt="أحاديث مصنفة"><figcaption>أحاديث مصنفة</figcaption></figure>
+      <figure class="shot"><img src="shots/hisn.png" alt="حصن المسلم"><figcaption>حصن المسلم</figcaption></figure>
+      <figure class="shot"><img src="shots/quiz.png" alt="اختبارات"><figcaption>اختبارات ومراجعة</figcaption></figure>
+      <figure class="shot"><img src="shots/mothers.png" alt="أمهات المؤمنين"><figcaption>أمهات المؤمنين</figcaption></figure>
+      <figure class="shot"><img src="shots/sahabiyyat.png" alt="قصص الصحابيات"><figcaption>قصص الصحابيات</figcaption></figure>
+      <figure class="shot"><img src="shots/jannah.png" alt="ابني جنتك"><figcaption>ابني جنتك</figcaption></figure>
+      <figure class="shot"><img src="shots/hisaab.png" alt="حاسب نفسك"><figcaption>حاسب نفسك</figcaption></figure>
+      <figure class="shot"><img src="shots/rakat.png" alt="عدّاد الركعات"><figcaption>عدّاد الركعات</figcaption></figure>
+      <figure class="shot"><img src="shots/sources.png" alt="المصادر"><figcaption>المصادر وتواريخ التحديث</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap">
+    <h2>فيديو التعريف</h2>
+    <p class="sub">دقيقة ونصف عن التطبيق وهدفه.</p>
+    <video controls preload="none" poster="poster.jpg" src="promo.mp4" playsinline></video>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>التثبيت في دقيقة</h2>
+    <p class="sub">التطبيق مش على متجر جوجل، فبتنزّله وتثبّته يدويًا.</p>
+    <ol class="steps">
+      <li>نزّل النسخة اللي عايزها من <a href="#download">قسم التحميل</a> فوق — الكاملة أو الأونلاين.</li>
+      <li>لو الموبايل سألك «تثبيت من مصدر غير معروف» — اسمح للتطبيق اللي بتنزّل منه (كروم أو مدير الملفات) من الإعدادات ← التطبيقات ← الوصول لتطبيقات خاصة.</li>
+      <li>افتح ملف <b>siraj.apk</b> واضغط تثبيت. لو ظهر تحذير من Play Protect، اختار «تثبيت على أي حال» — التحذير لأن التطبيق مش موقّع من المتجر.</li>
+      <li>افتح سراج، واسمح بالإشعارات والموقع (الموقع للمواقيت والقبلة فقط).</li>
+      <li>في الإعدادات: فعّل «المنبهات الدقيقة» عشان الأذان يضرب في ميعاده بالظبط.</li>
+    </ol>
+    <div class="note"><b>النسختين بيتثبّتوا مع بعض</b> على نفس الموبايل — مش لازم تشيل واحدة عشان تجرّب التانية.</div>
+    <p class="sub" style="margin-top:16px">التحديثات بتتثبّت فوق القديم من غير ما تفقد بياناتك.</p>
+  </div>
+</section>
+
+<section id="updates">
+  <div class="wrap">
+    <h2>سجل التحديثات</h2>
+    <p class="sub">آخر إصدار للنسخة الكاملة: 3.30.6 · والنسخة الأونلاين 3.31 بنفس المميزات</p>
+    <table>
+      <tr><th>الإصدار</th><th>التاريخ</th><th>الجديد</th></tr>
+      <tr><td class="v">3.30.6</td><td class="d">٢٩ ديسمبر ٢٠٢٦</td><td>تظليل الكلمة بقى مضبوط من أول كلمة في الآية (بعد مراجعة الـ١١٤ سورة كلها)، زر «احفظ» لحفظ موضع التوقف مع «كمّل من حيث وقفت» و«كل المواضع»، زر وإيماءة الرجوع جوه القرآن بقوا خطوة واحدة، وشاشة التنزيل بتقول «كل السور موجودة» لما تخلص.</td></tr>
+      <tr><td class="v">3.30.5</td><td class="d">٢٩ ديسمبر ٢٠٢٦</td><td>إصلاح توقّف التنزيل في الخلفية، وإيقاف مؤقت واستكمال بقوا شغالين في كل الحالات.</td></tr>
+      <tr><td class="v">3.30.1 → 3.30.4</td><td class="d">٢٨ ديسمبر ٢٠٢٦</td><td>تقدم بالبايت جوه السورة الحالية مع السرعة والوقت الباقي، سبب التوقف بيظهر على الشاشة بالعربي، «استكمال» ظاهر في أي حالة ناقصة، وتنزيل بمدير التنزيل من النظام لو السيرفر رفض الطلب.</td></tr>
+      <tr><td class="v">3.30</td><td class="d">٢٨ ديسمبر ٢٠٢٦</td><td>تنزيل التلاوة من جوه التطبيق: «تنزيل الكل» في الخلفية حتى لو الشاشة مقفولة، استكمال من أول ناقص، وحالة لكل سورة.</td></tr>
+      <tr><td class="v">3.29.1</td><td class="d">٢٨ ديسمبر ٢٠٢٦</td><td>تنبيه قبل اختيار فولدر الحزمة (أندرويد بيمنع اختيار جذر Download)، ورسائل فشل واضحة.</td></tr>
+      <tr><td class="v">3.29</td><td class="d">٢٨ ديسمبر ٢٠٢٦</td><td>استيراد حزمة الصوت من فولدر على الجهاز، وتوقيتات كلمات الـ١١٤ سورة جوه التطبيق.</td></tr>
+      <tr><td class="v">3.28</td><td class="d">٢٨ ديسمبر ٢٠٢٦</td><td>كارت القارئ وقسم «مصادر التلاوات القرآنية» في صفحة المصادر.</td></tr>
+      <tr><td class="v">3.27</td><td class="d">٢٨ ديسمبر ٢٠٢٦</td><td>الفاتحة جوه الصوت المضمّن، والسور اللي مش مضمّنة بقى ليها زر معطّل وسطر «صوت السورة دي محتاج الحزمة الكاملة».</td></tr>
+      <tr><td class="v">3.26</td><td class="d">٢٨ ديسمبر ٢٠٢٦</td><td>تلاوة جزء عمّ بصوت الشيخ إبراهيم الأخضر جوه التطبيق، وتظليل الكلمة اللي بتتقال، ومربع التشكيل، وخط أميري للمصحف.</td></tr>
+      <tr><td class="v">3.25</td><td class="d">٢٨ ديسمبر ٢٠٢٦</td><td>تخصيص أوقات تذكير الأذكار.</td></tr>
+      <tr><td class="v">3.22</td><td class="d">٢٥ ديسمبر ٢٠٢٦</td><td>قصص الصحابيات (١٥ قصة بمصادرها)، ومصدر لكل باب في حصن المسلم مع ترقيم الأذكار.</td></tr>
+      <tr><td class="v">3.21</td><td class="d">٢٥ ديسمبر ٢٠٢٦</td><td>أمهات المؤمنين الإحدى عشرة بتراجمها ومصادرها، والعشرة المبشرون بالجنة بحديثه وتخريجه.</td></tr>
+      <tr><td class="v">3.20</td><td class="d">٢٤ ديسمبر ٢٠٢٦</td><td>بنك الاختبارات ٢٦٠ سؤالًا، ونسبة البنود الموثقة بمصدرها في صفحة المصادر.</td></tr>
+      <tr><td class="v">3.19</td><td class="d">٢٤ ديسمبر ٢٠٢٦</td><td>«حاسب نفسك» لمحاسبة يومية، و«ابني جنتك» لمجموع الأذكار وأهدافك.</td></tr>
+      <tr><td class="v">3.18</td><td class="d">٢٤ ديسمبر ٢٠٢٦</td><td>إصلاح خطأ في التشغيل كان يمنع تحميل الرئيسية، وحماية تمنع تكراره.</td></tr>
+      <tr><td class="v">3.17</td><td class="d">٢٤ ديسمبر ٢٠٢٦</td><td>الأحاديث المصنفة في ١٢ موضوعًا.</td></tr>
+      <tr><td class="v">3.16</td><td class="d">٢٤ ديسمبر ٢٠٢٦</td><td>اختبارات ومراجعة، الإبلاغ عن خطأ، وتاريخ آخر تحديث لكل محتوى.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <h2>المصادر</h2>
+    <p class="sub">كل نص في التطبيق مكتوب تحته مرجعه، وصفحة المصادر جوه التطبيق بتوضّح مصدر كل قسم.</p>
+    <div class="grid">
+      <div class="card"><h3>فتاوى ابن باز</h3><p>فتاوى ورسائل الشيخ عبد العزيز بن عبد الله بن باز.</p></div>
+      <div class="card"><h3>حصن المسلم</h3><p>حصن المسلم من أذكار الكتاب والسنة — سعيد بن علي بن وهف القحطاني.</p></div>
+      <div class="card"><h3>فقه السنة</h3><p>فقه السنة — السيد سابق.</p></div>
+    </div>
+    <p class="sub" style="margin-top:18px">نصوص القرآن والأحاديث مكتوبة زي ما هي من غير أي تعديل. والتفسير المختصر والتراجم من مصادر مطبوعة مذكورة جوه التطبيق.</p>
+  </div>
+</section>
+
+<section id="report">
+  <div class="wrap">
+    <h2>الإبلاغ عن خطأ</h2>
+    <p class="sub">لو لقيت خطأ في آية أو حديث أو معلومة، اكتبه هنا. البلاغ بيتفتح في تطبيق البريد عندك وانت تبعتة.</p>
+    <form id="rf" onsubmit="return false">
+      <label>نوع الخطأ</label>
+      <select id="rtype">
+        <option>آية</option><option>حديث</option><option>معلومة</option><option>ترقيم أو مصدر</option><option>مشكلة في التطبيق</option><option>غير ذلك</option>
+      </select>
+      <label>الموضع</label>
+      <input id="rwhere" placeholder="مثال: سورة الكهف آية ١٠ / صحيح البخاري حديث ١٢٣ / شاشة المواقيت">
+      <label>وصف الخطأ والصواب</label>
+      <textarea id="rwhat" placeholder="اكتب الخطأ، والصواب إن كنت عارفه."></textarea>
+      <label>وسيلة تواصل (اختياري)</label>
+      <input id="rcontact" placeholder="إيميل أو تليجرام">
+      <div class="row">
+        <button class="btn" onclick="sendReport()">إرسال البلاغ</button>
+        <button class="btn ghost" onclick="copyReport()">نسخ البلاغ</button>
+      </div>
+      <p class="sub" id="rmsg" style="margin:10px 0 0"></p>
+    </form>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <h2>الخصوصية</h2>
+    <div class="grid">
+      <div class="card"><h3>مفيش تتبّع</h3><p>لا حسابات، لا تحليلات، لا إعلانات، ولا يخرج أي شيء من جهازك. الإنترنت بيتستخدم في حاجة واحدة بس: تنزيل صوت التلاوة لما تطلبه بنفسك.</p></div>
+      <div class="card"><h3>صلاحيات أقل ما يمكن</h3><p>الموقع (للمواقيت والقبلة)، الإشعارات، والإنترنت لتنزيل التلاوة. مفيش صلاحية تخزين ولا جهات اتصال.</p></div>
+      <div class="card"><h3>بياناتك عندك</h3><p>المفضلة والورد والعدّادات ومواضع الحفظ محفوظة على جهازك، وليها نسخة احتياطية تستعيدها.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--gold2)">سراج</b> — مشروع خيري، صدقة جارية. بلا إعلانات وبلا اشتراكات.</p>
+    <p>المحتوى منقول من مصادر مطبوعة مذكورة داخل التطبيق، وكل نص مكتوب تحته مرجعه. لو لقيت خطأ، البلاغ بيوصل. <a href="#report">أبلغ عن خطأ</a></p>
+    <p style="opacity:.7">الكاملة 3.30.6 · الأونلاين 3.31 · آخر تحديث للموقع: ٢٩ ديسمبر ٢٠٢٦ · <a href="#download">تحميل</a></p>
+  </div>
+</footer>
+
+<script>
+/* غيّر الإيميل ده لإيميلك اللي هيوصلك عليه البلاغات */
+var REPORT_EMAIL = "siraj.quran1@gmail.com";
+
+function buildReport(){
+  var t = document.getElementById('rtype').value;
+  var w = document.getElementById('rwhere').value.trim();
+  var x = document.getElementById('rwhat').value.trim();
+  var c = document.getElementById('rcontact').value.trim();
+  if(!x && !w){ document.getElementById('rmsg').textContent = 'اكتب الموضع أو وصف الخطأ الأول.'; return null; }
+  var d = new Date();
+  var txt = 'بلاغ عن سراج (الإصدار 3.30.6)\n'
+    + 'النوع: ' + t + '\n'
+    + (w ? 'الموضع: ' + w + '\n' : '')
+    + (x ? 'الوصف: ' + x + '\n' : '')
+    + (c ? 'للتواصل: ' + c + '\n' : '')
+    + 'التاريخ: ' + d.toLocaleString('ar-EG');
+  return txt;
+}
+function sendReport(){
+  var txt = buildReport(); if(!txt) return;
+  var url = 'mailto:' + REPORT_EMAIL + '?subject=' + encodeURIComponent('بلاغ عن سراج — ' + document.getElementById('rtype').value)
+    + '&body=' + encodeURIComponent(txt);
+  window.location.href = url;
+  document.getElementById('rmsg').textContent = 'اتفتح تطبيق البريد — دوس إرسال جوه عشان البلاغ يوصل.';
+}
+function copyReport(){
+  var txt = buildReport(); if(!txt) return;
+  if(navigator.clipboard){ navigator.clipboard.writeText(txt); }
+  document.getElementById('rmsg').textContent = 'اتنسخ. الصقه في أي تطبيق وابعته.';
+}
+</script>
+</body>
+</html>
